@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.venv/
+**/.venv/
+venv/
+__pycache__/
+*.py[cod]
+.Python
+
+# Environment
+.env
+.env.local
+*.local
+
+# Expo
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+
+# OS / IDE
+.DS_Store
+.idea/
+*.swp
+ios/**/*.xcuserdata/
+ios/**/xcuserdata/
+
+# Logs
+*.log
+npm-debug.log*

@@ -1,0 +1,7 @@
+# Optional: similarity search at scale (CPU/GPU). Install when wiring sentence-transformers + pgvector.
+# pip install -r requirements.txt -r requirements-ml.txt
+sentence-transformers>=3.0.0
+numpy>=1.26.0
+pgvector>=0.3.0
+sqlalchemy>=2.0.0
+psycopg[binary]>=3.2.0

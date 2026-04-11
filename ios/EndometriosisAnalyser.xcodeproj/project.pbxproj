@@ -1,0 +1,363 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0425F93C7BC70729D7E9ADA1 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31E14BAF1D06634532834A3C /* RootView.swift */; };
+		194CD5FF400EBFE9E434DC83 /* GynecologistMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C20F20F1C068BF5BA2921E9 /* GynecologistMapView.swift */; };
+		238711B43CB39CDE0FAC1511 /* KeychainTokenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 729E1F18BEB6B74D6BF168C0 /* KeychainTokenStore.swift */; };
+		3A04B146BB37AACA30934932 /* EndometriosisAnalyserApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9513A10689B346A0E1467CFD /* EndometriosisAnalyserApp.swift */; };
+		404682AE3698AB58CF84B288 /* ResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B05F83BCA5236CA306D597F9 /* ResultsView.swift */; };
+		429C4E5D4E74B6ED54FC707A /* OnboardingFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 469F946795FFC7D1B57FF657 /* OnboardingFlowView.swift */; };
+		4C4DFD5D3DE75E7E74DA9492 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A7F28466D6192B3B40466036 /* Assets.xcassets */; };
+		AD8E07D9B203ACA4D354ACE5 /* APIConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E076DBB1A2B622261CB23A2 /* APIConfiguration.swift */; };
+		D2A6C72E9BD0BCFD34D1E5CE /* AnalyserClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08023E02EC5688E30865ABFB /* AnalyserClient.swift */; };
+		DDA1509954FD55E22F870821 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 101F2937564D55239B826DCB /* MainTabView.swift */; };
+		EEEF4C0185E7C09FAD27BB0E /* DailyLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8360613612949F0959FF1B9A /* DailyLogView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		08023E02EC5688E30865ABFB /* AnalyserClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyserClient.swift; sourceTree = "<group>"; };
+		101F2937564D55239B826DCB /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		2E076DBB1A2B622261CB23A2 /* APIConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIConfiguration.swift; sourceTree = "<group>"; };
+		31E14BAF1D06634532834A3C /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		469F946795FFC7D1B57FF657 /* OnboardingFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlowView.swift; sourceTree = "<group>"; };
+		729E1F18BEB6B74D6BF168C0 /* KeychainTokenStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainTokenStore.swift; sourceTree = "<group>"; };
+		8360613612949F0959FF1B9A /* DailyLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyLogView.swift; sourceTree = "<group>"; };
+		9513A10689B346A0E1467CFD /* EndometriosisAnalyserApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EndometriosisAnalyserApp.swift; sourceTree = "<group>"; };
+		9C20F20F1C068BF5BA2921E9 /* GynecologistMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GynecologistMapView.swift; sourceTree = "<group>"; };
+		A7F28466D6192B3B40466036 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B05F83BCA5236CA306D597F9 /* ResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultsView.swift; sourceTree = "<group>"; };
+		B47E78012CE0F7346FDE3845 /* EndometriosisAnalyser.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = EndometriosisAnalyser.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1BF1ACE2DE7C2D2AC9698EB6 /* EndometriosisAnalyser */ = {
+			isa = PBXGroup;
+			children = (
+				A7F28466D6192B3B40466036 /* Assets.xcassets */,
+				8360613612949F0959FF1B9A /* DailyLogView.swift */,
+				9513A10689B346A0E1467CFD /* EndometriosisAnalyserApp.swift */,
+				9C20F20F1C068BF5BA2921E9 /* GynecologistMapView.swift */,
+				101F2937564D55239B826DCB /* MainTabView.swift */,
+				469F946795FFC7D1B57FF657 /* OnboardingFlowView.swift */,
+				B05F83BCA5236CA306D597F9 /* ResultsView.swift */,
+				31E14BAF1D06634532834A3C /* RootView.swift */,
+				2FE31422E33B543A0F6E542A /* Services */,
+			);
+			path = EndometriosisAnalyser;
+			sourceTree = "<group>";
+		};
+		2FE31422E33B543A0F6E542A /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				08023E02EC5688E30865ABFB /* AnalyserClient.swift */,
+				2E076DBB1A2B622261CB23A2 /* APIConfiguration.swift */,
+				729E1F18BEB6B74D6BF168C0 /* KeychainTokenStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A1801291DDE6C09A73A65DAE = {
+			isa = PBXGroup;
+			children = (
+				1BF1ACE2DE7C2D2AC9698EB6 /* EndometriosisAnalyser */,
+				DEABF48311C43AB42AA01CC9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DEABF48311C43AB42AA01CC9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B47E78012CE0F7346FDE3845 /* EndometriosisAnalyser.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		440C0A67093A6D477BC99C9C /* EndometriosisAnalyser */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B218799A5E3F06CA95117FDB /* Build configuration list for PBXNativeTarget "EndometriosisAnalyser" */;
+			buildPhases = (
+				A5EE8764C154797BCCF2D93B /* Sources */,
+				58E5CE2B1AF5B8932890F40E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = EndometriosisAnalyser;
+			productName = EndometriosisAnalyser;
+			productReference = B47E78012CE0F7346FDE3845 /* EndometriosisAnalyser.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1E54392C0006504CA32B94D2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					440C0A67093A6D477BC99C9C = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 72DC57CD6848646BB2D493F1 /* Build configuration list for PBXProject "EndometriosisAnalyser" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A1801291DDE6C09A73A65DAE;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				440C0A67093A6D477BC99C9C /* EndometriosisAnalyser */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		58E5CE2B1AF5B8932890F40E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4C4DFD5D3DE75E7E74DA9492 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A5EE8764C154797BCCF2D93B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AD8E07D9B203ACA4D354ACE5 /* APIConfiguration.swift in Sources */,
+				D2A6C72E9BD0BCFD34D1E5CE /* AnalyserClient.swift in Sources */,
+				EEEF4C0185E7C09FAD27BB0E /* DailyLogView.swift in Sources */,
+				3A04B146BB37AACA30934932 /* EndometriosisAnalyserApp.swift in Sources */,
+				194CD5FF400EBFE9E434DC83 /* GynecologistMapView.swift in Sources */,
+				238711B43CB39CDE0FAC1511 /* KeychainTokenStore.swift in Sources */,
+				DDA1509954FD55E22F870821 /* MainTabView.swift in Sources */,
+				429C4E5D4E74B6ED54FC707A /* OnboardingFlowView.swift in Sources */,
+				404682AE3698AB58CF84B288 /* ResultsView.swift in Sources */,
+				0425F93C7BC70729D7E9ADA1 /* RootView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		7DE3153B1AB169893F66DC0E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = EndometriosisAnalyser/EndometriosisAnalyser.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Endometriosis Analyser";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Optional: import cycle data you approve to speed up onboarding.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Not used in this prototype.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Show your location on the map when finding nearby care.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wehack.EndometriosisAnalyser;
+				PRODUCT_NAME = EndometriosisAnalyser;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		96B5407020AB6EF57CE9DA92 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = EndometriosisAnalyser/EndometriosisAnalyser.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Endometriosis Analyser";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Optional: import cycle data you approve to speed up onboarding.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Not used in this prototype.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Show your location on the map when finding nearby care.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wehack.EndometriosisAnalyser;
+				PRODUCT_NAME = EndometriosisAnalyser;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A7A297B0BC0AF9294C7BF466 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F29C666CC9FABBED93A1A873 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		72DC57CD6848646BB2D493F1 /* Build configuration list for PBXProject "EndometriosisAnalyser" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A7A297B0BC0AF9294C7BF466 /* Debug */,
+				F29C666CC9FABBED93A1A873 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B218799A5E3F06CA95117FDB /* Build configuration list for PBXNativeTarget "EndometriosisAnalyser" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				96B5407020AB6EF57CE9DA92 /* Debug */,
+				7DE3153B1AB169893F66DC0E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1E54392C0006504CA32B94D2 /* Project object */;
+}
