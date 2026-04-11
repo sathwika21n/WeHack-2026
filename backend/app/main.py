@@ -17,7 +17,7 @@ settings = get_settings()
 app = FastAPI(
     title=settings.app_name,
     description=(
-        "FastAPI service: legacy hackathon survey flow plus JWT auth, similarity-based "
+        "FastAPI service for the web app: symptom check-in, JWT auth stub, similarity-based "
         "non-diagnostic risk bands, PDF visit summaries, and optional Google Places lookup."
     ),
     version="0.2.0",
