@@ -19,7 +19,7 @@ async def gynecologists_nearby(
             ProviderSuggestion(
                 name=r.get("name") or "Practice",
                 address=r.get("vicinity"),
-                note=r.get("place_id"),
+                note=r.get("google_maps_uri") or r.get("primary_type"),
             )
             for r in rows
         ]

@@ -1,0 +1,28 @@
+{
+  "data_path": "/Users/jnarayan/Desktop/WeHack 2026/backend/data/structured_endometriosis_data.csv",
+  "target_column": "Diagnosis",
+  "features": [
+    "Age",
+    "Menstrual_Irregularity",
+    "Chronic_Pain_Level",
+    "Hormone_Level_Abnormality",
+    "Infertility",
+    "BMI"
+  ],
+  "metrics": {
+    "accuracy": 0.5995,
+    "f1": 0.4754,
+    "auc": 0.6019,
+    "precision": 0.5105,
+    "recall": 0.4449,
+    "mcc": 0.155
+  },
+  "feature_importances": {
+    "Chronic_Pain_Level": 0.36629738583370686,
+    "BMI": 0.3612601858419148,
+    "Age": 0.20534565998975154,
+    "Hormone_Level_Abnormality": 0.035512847169560685,
+    "Infertility": 0.016234506743918912,
+    "Menstrual_Irregularity": 0.015349414421147201
+  }
+}

@@ -1,17 +1,29 @@
-"""
-Similarity-based risk banding (stub).
-
-Production: embed user + reference cases with sentence-transformers, store in pgvector/FAISS,
-query with cosine similarity, calibrate thresholds on held-out data, and always return
-non-diagnostic language.
-"""
-
 from __future__ import annotations
 
 import math
-from typing import Literal
+from dataclasses import dataclass
+from typing import Any, Literal
+
+from app.services.ml_predictor import (
+    InvalidModelInputError,
+    ModelArtifactsMissingError,
+    PredictionResult,
+    predict_endometriosis,
+)
 
 RiskBand = Literal["low", "moderate", "high"]
+
+
+@dataclass(frozen=True)
+class AnalyzeResult:
+    risk_band: RiskBand
+    similarity_score: float
+    matched_symptoms: list[str]
+    explanation_markdown: str
+    disclaimer: str
+    probability: float | None = None
+    top_contributing_features: list[str] | None = None
+    model_source: Literal["ml_model", "demo_similarity"] = "demo_similarity"
 
 
 def _cosine(a: list[float], b: list[float]) -> float:
@@ -25,21 +37,42 @@ def _cosine(a: list[float], b: list[float]) -> float:
     return dot / (na * nb)
 
 
-# Toy reference vectors (same dimension as client must send). Replace with DB + real embeddings.
 _REFERENCE = [
     {"label": "confirmed_case_A", "vector": [0.2, 0.8, 0.1, 0.4, 0.3], "symptoms": ["dysmenorrhea", "dyspareunia"]},
-    {"label": "confirmed_case_B", "vector": [0.7, 0.3, 0.6, 0.2, 0.5], "symptoms": ["chronic pelvic pain", "dysmenorrhea"]},
+    {
+        "label": "confirmed_case_B",
+        "vector": [0.7, 0.3, 0.6, 0.2, 0.5],
+        "symptoms": ["chronic pelvic pain", "dysmenorrhea"],
+    },
     {"label": "confirmed_case_C", "vector": [0.1, 0.2, 0.9, 0.8, 0.1], "symptoms": ["GI flare around menses", "bloating"]},
 ]
 
 
-def analyze_symptom_vector(user_vector: list[float]) -> tuple[RiskBand, float, list[str], str]:
+def _from_prediction(result: PredictionResult) -> AnalyzeResult:
+    return AnalyzeResult(
+        risk_band=result.risk_band,  # type: ignore[arg-type]
+        similarity_score=result.probability,
+        matched_symptoms=result.top_contributing_features,
+        explanation_markdown=result.explanation_markdown,
+        disclaimer=result.disclaimer,
+        probability=result.probability,
+        top_contributing_features=result.top_contributing_features,
+        model_source="ml_model",
+    )
+
+
+def analyze_profile(profile: dict[str, Any]) -> AnalyzeResult:
+    result = predict_endometriosis(profile)
+    return _from_prediction(result)
+
+
+def analyze_symptom_vector(user_vector: list[float]) -> AnalyzeResult:
     best_score = -1.0
     best_match = _REFERENCE[0]
     for row in _REFERENCE:
-        s = _cosine(user_vector, row["vector"])
-        if s > best_score:
-            best_score = s
+        score = _cosine(user_vector, row["vector"])
+        if score > best_score:
+            best_score = score
             best_match = row
 
     if best_score < 0.35:
@@ -57,4 +90,30 @@ def analyze_symptom_vector(user_vector: list[float]) -> tuple[RiskBand, float, l
         "evaluate you. You may want to speak to a gynaecologist about these symptoms, especially "
         "if they affect daily life or are getting worse."
     )
-    return band, best_score, symptoms, explanation
+    return AnalyzeResult(
+        risk_band=band,
+        similarity_score=round(best_score, 4),
+        matched_symptoms=symptoms,
+        explanation_markdown=explanation,
+        disclaimer=(
+            "This is not a clinical diagnosis. Endometriosis often takes years to diagnose; "
+            "speak with a qualified specialist."
+        ),
+        model_source="demo_similarity",
+    )
+
+
+def analyze_input(
+    *,
+    symptom_vector: list[float] | None = None,
+    structured_profile: dict[str, Any] | None = None,
+) -> AnalyzeResult:
+    if structured_profile is not None:
+        try:
+            return analyze_profile(structured_profile)
+        except (ModelArtifactsMissingError, InvalidModelInputError):
+            if symptom_vector is None:
+                raise
+    if symptom_vector is None:
+        raise InvalidModelInputError("No analyzable inputs were provided.")
+    return analyze_symptom_vector(symptom_vector)

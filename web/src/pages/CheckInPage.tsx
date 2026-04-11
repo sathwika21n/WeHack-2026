@@ -1,12 +1,49 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { fetchSurveySchema, submitSurveyResponses } from '../api/client'
+import { analyzeSymptoms, authAppleStub, fetchSurveySchema, submitSurveyResponses } from '../api/client'
 import { useAppState } from '../context/AppStateContext'
-import type { SurveyQuestion, SurveySchema } from '../types'
+import type { StructuredSymptoms, SurveyQuestion, SurveySchema } from '../types'
+
+function toStructuredSymptoms(answers: Record<string, unknown>): StructuredSymptoms {
+  const periodPain = String(answers.period_pain ?? '')
+  const painOutside = String(answers.pain_outside_period ?? '')
+  const painIntercourse = String(answers.pain_intercourse ?? '')
+  const giSymptoms = String(answers.gi_symptoms ?? '')
+  const fatigue = typeof answers.fatigue === 'number' ? answers.fatigue : 0
+
+  const painScoreMap: Record<string, number> = {
+    mild: 3,
+    moderate: 5,
+    severe: 8,
+    incapacitating: 10,
+  }
+  const outsidePainBonus: Record<string, number> = {
+    rarely: 0,
+    sometimes: 1,
+    often: 2,
+    most_days: 3,
+  }
+
+  const chronicPainLevel = Math.min(
+    10,
+    (painScoreMap[periodPain] ?? 4) +
+      (outsidePainBonus[painOutside] ?? 0) +
+      (painIntercourse === 'moderate_severe' ? 1 : 0)
+  )
+
+  return {
+    Age: 30,
+    Menstrual_Irregularity: painOutside === 'often' || painOutside === 'most_days' ? 1 : 0,
+    Chronic_Pain_Level: Math.max(chronicPainLevel, fatigue),
+    Hormone_Level_Abnormality: giSymptoms === 'noticeable' || giSymptoms === 'severe' ? 1 : 0,
+    Infertility: painIntercourse === 'moderate_severe' ? 1 : 0,
+    BMI: 24,
+  }
+}
 
 export function CheckInPage() {
   const navigate = useNavigate()
-  const { setSurveySummary } = useAppState()
+  const { setSurveySummary, setAnalyzerResult, webUserId } = useAppState()
   const [schema, setSchema] = useState<SurveySchema | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [answers, setAnswers] = useState<Record<string, unknown>>({})
@@ -54,13 +91,24 @@ export function CheckInPage() {
     setSubmitError(null)
     setSubmitting(true)
     try {
-      const res = await submitSurveyResponses(answers)
+      const [res, token] = await Promise.all([
+        submitSurveyResponses(answers),
+        authAppleStub(webUserId),
+      ])
       setSurveySummary({
         response_id: res.response_id,
         summary_markdown: res.summary_markdown,
         suggest_providers: res.suggest_providers,
         provider_note: res.provider_note,
       })
+      try {
+        const analyzer = await analyzeSymptoms(token, {
+          structured_symptoms: toStructuredSymptoms(answers),
+        })
+        setAnalyzerResult(analyzer)
+      } catch {
+        setAnalyzerResult(null)
+      }
       navigate('/summary')
     } catch (e) {
       setSubmitError(e instanceof Error ? e.message : 'Submit failed')

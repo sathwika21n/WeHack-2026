@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown'
 import { useAppState } from '../context/AppStateContext'
 
 export function SummaryPage() {
-  const { surveySummary } = useAppState()
+  const { surveySummary, analyzerResult } = useAppState()
 
   if (!surveySummary?.summary_markdown) {
     return (
@@ -32,11 +32,46 @@ export function SummaryPage() {
         <ReactMarkdown>{surveySummary.summary_markdown}</ReactMarkdown>
       </article>
 
+      {analyzerResult ? (
+        <article className="card stack">
+          <div className="stack tight">
+            <p className="eyebrow">ML Prediction</p>
+            <h2 className="section-title">Screening-style model output</h2>
+            <p className="muted small">
+              {analyzerResult.probability != null
+                ? `Estimated probability: ${Math.round(analyzerResult.probability * 100)}%`
+                : `Similarity score: ${analyzerResult.similarity_score}`}
+            </p>
+          </div>
+
+          <div className="row">
+            <span className="band">{analyzerResult.risk_band}</span>
+          </div>
+
+          <div>
+            <h3>Top contributing features</h3>
+            <ul>
+              {(analyzerResult.top_contributing_features ?? analyzerResult.matched_symptoms).map(
+                (item) => (
+                  <li key={item}>{item}</li>
+                )
+              )}
+            </ul>
+          </div>
+
+          <div className="prose">
+            <ReactMarkdown>{analyzerResult.explanation_markdown}</ReactMarkdown>
+          </div>
+
+          <p className="muted small">{analyzerResult.disclaimer}</p>
+        </article>
+      ) : null}
+
       <p className="muted small">Response id: {surveySummary.response_id}</p>
 
       <div className="row">
         <Link to="/insights" className="btn btn--primary">
-          Optional: similarity insight (demo)
+          Adjust model inputs
         </Link>
         <Link to="/care" className="btn btn--ghost">
           Find care

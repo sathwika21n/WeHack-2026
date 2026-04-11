@@ -37,10 +37,22 @@ export type ProviderSuggestion = {
   note?: string | null
 }
 
+export type StructuredSymptoms = {
+  Age: number
+  Menstrual_Irregularity: 0 | 1
+  Chronic_Pain_Level: number
+  Hormone_Level_Abnormality: 0 | 1
+  Infertility: 0 | 1
+  BMI: number
+}
+
 export type AnalyzeResponse = {
   risk_band: 'low' | 'moderate' | 'high'
   similarity_score: number
   matched_symptoms: string[]
   explanation_markdown: string
+  probability?: number | null
+  top_contributing_features?: string[] | null
+  model_source: 'ml_model' | 'demo_similarity'
   disclaimer: string
 }

@@ -2,6 +2,7 @@ import { API_URL } from '../config'
 import type {
   AnalyzeResponse,
   ProviderSuggestion,
+  StructuredSymptoms,
   SurveySchema,
   SurveySubmitResponse,
 } from '../types'
@@ -42,7 +43,7 @@ export async function authAppleStub(appleUserId: string): Promise<string> {
 
 export async function analyzeSymptoms(
   token: string,
-  vector: number[]
+  payload: { symptom_vector?: number[]; structured_symptoms?: StructuredSymptoms }
 ): Promise<AnalyzeResponse> {
   const res = await fetch(`${API_URL}/api/v1/analyzer/analyze`, {
     method: 'POST',
@@ -50,7 +51,7 @@ export async function analyzeSymptoms(
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
     },
-    body: JSON.stringify({ symptom_vector: vector }),
+    body: JSON.stringify(payload),
   })
   return parseJson<AnalyzeResponse>(res)
 }
