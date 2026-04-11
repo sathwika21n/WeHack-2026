@@ -1,43 +1,35 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from fastapi.responses import Response
 
 from app.api.deps import current_user_id
-from app.services.matching import analyze_input
-from app.services.ml_predictor import InvalidModelInputError, ModelArtifactsMissingError
 from app.services.pdf_report import build_symptom_report_pdf
-from app.schemas.analyzer import AnalyzeIn
+from app.schemas.analyzer import VisitSummaryPdfIn
 
 router = APIRouter(prefix="/reports", tags=["reports"])
 
 
 @router.post("/visit-summary.pdf")
 def visit_summary_pdf(
-    body: AnalyzeIn,
+    body: VisitSummaryPdfIn,
     user_id: Annotated[str, Depends(current_user_id)],
 ) -> Response:
     """
-    Bundles the same analysis as /analyzer/analyze into a PDF for the specialist visit.
+    Bundles the generated summary and model output into a downloadable PDF.
     """
-    try:
-        result = analyze_input(
-            symptom_vector=body.symptom_vector,
-            structured_profile=(
-                body.structured_symptoms.model_dump() if body.structured_symptoms is not None else None
-            ),
-        )
-    except ModelArtifactsMissingError as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
-    except InvalidModelInputError as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
-
-    plain = result.explanation_markdown.replace("**", "")
+    plain = body.explanation_markdown.replace("**", "")
     pdf_bytes = build_symptom_report_pdf(
         user_sub=user_id,
-        risk_band=result.risk_band,
-        matched_symptoms=result.matched_symptoms,
+        response_id=body.response_id,
+        summary_markdown=body.summary_markdown,
+        provider_note=body.provider_note,
+        risk_band=body.risk_band,
+        matched_symptoms=body.matched_symptoms,
         explanation_plain=plain,
+        disclaimer=body.disclaimer,
+        probability=body.probability,
+        top_contributing_features=body.top_contributing_features,
     )
     return Response(
         content=pdf_bytes,

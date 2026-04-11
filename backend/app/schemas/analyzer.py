@@ -50,3 +50,15 @@ class AnalyzeOut(BaseModel):
         "This is not a clinical diagnosis. Endometriosis often takes years to diagnose; "
         "speak with a qualified specialist."
     )
+
+
+class VisitSummaryPdfIn(BaseModel):
+    response_id: str
+    summary_markdown: str
+    provider_note: str
+    risk_band: RiskBand
+    matched_symptoms: list[str]
+    explanation_markdown: str
+    disclaimer: str
+    probability: float | None = None
+    top_contributing_features: list[str] | None = None

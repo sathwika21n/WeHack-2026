@@ -1,9 +1,13 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
+import { authAppleStub, downloadVisitSummaryPdf } from '../api/client'
 import { useAppState } from '../context/AppStateContext'
 
 export function SummaryPage() {
-  const { surveySummary, analyzerResult } = useAppState()
+  const { surveySummary, analyzerResult, webUserId } = useAppState()
+  const [downloading, setDownloading] = useState(false)
+  const [downloadError, setDownloadError] = useState<string | null>(null)
 
   if (!surveySummary?.summary_markdown) {
     return (
@@ -15,6 +19,38 @@ export function SummaryPage() {
         </Link>
       </div>
     )
+  }
+
+  const onDownloadPdf = async () => {
+    if (!analyzerResult) return
+    setDownloading(true)
+    setDownloadError(null)
+    try {
+      const token = await authAppleStub(webUserId)
+      const blob = await downloadVisitSummaryPdf(token, {
+        response_id: surveySummary.response_id,
+        summary_markdown: surveySummary.summary_markdown,
+        provider_note: surveySummary.provider_note,
+        risk_band: analyzerResult.risk_band,
+        matched_symptoms: analyzerResult.matched_symptoms,
+        explanation_markdown: analyzerResult.explanation_markdown,
+        disclaimer: analyzerResult.disclaimer,
+        probability: analyzerResult.probability,
+        top_contributing_features: analyzerResult.top_contributing_features,
+      })
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `visit-summary-${surveySummary.response_id}.pdf`
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      URL.revokeObjectURL(url)
+    } catch (e) {
+      setDownloadError(e instanceof Error ? e.message : 'Could not generate PDF')
+    } finally {
+      setDownloading(false)
+    }
   }
 
   return (
@@ -68,8 +104,19 @@ export function SummaryPage() {
       ) : null}
 
       <p className="muted small">Response id: {surveySummary.response_id}</p>
+      {downloadError ? <p className="error">{downloadError}</p> : null}
 
       <div className="row">
+        {analyzerResult ? (
+          <button
+            type="button"
+            className="btn btn--primary"
+            disabled={downloading}
+            onClick={onDownloadPdf}
+          >
+            {downloading ? 'Preparing PDF…' : 'Download PDF report'}
+          </button>
+        ) : null}
         <Link to="/insights" className="btn btn--primary">
           Adjust model inputs
         </Link>
