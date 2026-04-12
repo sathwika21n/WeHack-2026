@@ -5,39 +5,20 @@ import { useAppState } from '../context/AppStateContext'
 import type { StructuredSymptoms, SurveyQuestion, SurveySchema } from '../types'
 
 function toStructuredSymptoms(answers: Record<string, unknown>): StructuredSymptoms {
-  const periodPain = String(answers.period_pain ?? '')
-  const painOutside = String(answers.pain_outside_period ?? '')
-  const painIntercourse = String(answers.pain_intercourse ?? '')
-  const giSymptoms = String(answers.gi_symptoms ?? '')
-  const fatigue = typeof answers.fatigue === 'number' ? answers.fatigue : 0
-
-  const painScoreMap: Record<string, number> = {
-    mild: 3,
-    moderate: 5,
-    severe: 8,
-    incapacitating: 10,
-  }
-  const outsidePainBonus: Record<string, number> = {
-    rarely: 0,
-    sometimes: 1,
-    often: 2,
-    most_days: 3,
-  }
-
-  const chronicPainLevel = Math.min(
-    10,
-    (painScoreMap[periodPain] ?? 4) +
-      (outsidePainBonus[painOutside] ?? 0) +
-      (painIntercourse === 'moderate_severe' ? 1 : 0)
-  )
+  const parsedAge = Number(answers.patient_age)
+  const age = Number.isFinite(parsedAge) ? Math.min(50, Math.max(18, parsedAge)) : 30
+  const parsedBmi = Number(answers.bmi)
+  const bmi = Number.isFinite(parsedBmi) ? Math.min(40, Math.max(15, parsedBmi)) : 24
+  const parsedPain = Number(answers.chronic_pain_level)
+  const chronicPainLevel = Number.isFinite(parsedPain) ? Math.min(10, Math.max(0, parsedPain)) : 0
 
   return {
-    Age: 30,
-    Menstrual_Irregularity: painOutside === 'often' || painOutside === 'most_days' ? 1 : 0,
-    Chronic_Pain_Level: Math.max(chronicPainLevel, fatigue),
-    Hormone_Level_Abnormality: giSymptoms === 'noticeable' || giSymptoms === 'severe' ? 1 : 0,
-    Infertility: painIntercourse === 'moderate_severe' ? 1 : 0,
-    BMI: 24,
+    Age: age,
+    Menstrual_Irregularity: answers.menstrual_irregularity === '1' ? 1 : 0,
+    Chronic_Pain_Level: chronicPainLevel,
+    Hormone_Level_Abnormality: answers.hormone_level_abnormality === '1' ? 1 : 0,
+    Infertility: answers.infertility === '1' ? 1 : 0,
+    BMI: bmi,
   }
 }
 
