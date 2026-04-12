@@ -46,16 +46,47 @@ def _probability_to_risk_band(probability: float) -> str:
 
 def _explanation(probability: float, risk_band: str, top_features: list[str]) -> str:
     pct = round(probability * 100, 1)
+    low_cutoff = int(THRESHOLDS["low"] * 100)
+    moderate_cutoff = int(THRESHOLDS["moderate"] * 100)
+
     if top_features:
         feature_text = ", ".join(top_features)
         factors_line = f"Key factors in this model run: **{feature_text}**."
     else:
         factors_line = "The model could not identify standout contributing features for this run."
+
+    if risk_band == "low":
+        decision_line = (
+            f"The result is **low** because the model probability is below **{low_cutoff}%**."
+        )
+        interpretation_line = (
+            "Based on this model alone, endometriosis appears **less likely**, but it still cannot "
+            "be ruled out."
+        )
+    elif risk_band == "moderate":
+        decision_line = (
+            f"The result is **moderate** because the model probability falls between "
+            f"**{low_cutoff}%** and **{moderate_cutoff}%**."
+        )
+        interpretation_line = (
+            "Based on this model alone, endometriosis **may be possible**, so discussing these "
+            "symptoms with a clinician would be reasonable."
+        )
+    else:
+        decision_line = (
+            f"The result is **high** because the model probability is at or above "
+            f"**{moderate_cutoff}%**."
+        )
+        interpretation_line = (
+            "Based on this model alone, endometriosis **may be more likely**, but this is still "
+            "not a diagnosis."
+        )
+
     return (
         f"This structured model estimates a **{risk_band}**-band pattern match with a probability "
-        f"of **{pct}%** based on the Kaggle-derived training features. {factors_line} "
-        "Endometriosis shares symptoms with many other conditions, so this should only be used as "
-        "screening-style context for a clinician conversation."
+        f"of **{pct}%** based on the training features. {decision_line} {interpretation_line} "
+        f"{factors_line} Endometriosis shares symptoms with many other conditions, so this should "
+        "only be used as screening-style context for a clinician conversation."
     )
 
 
