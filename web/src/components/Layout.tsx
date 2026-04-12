@@ -23,7 +23,7 @@ export function Layout() {
       <header className="site-header">
         <div className="site-header__inner">
           <Link to="/" className="logo">
-            Endometriosis Analyser
+            EndoTrack
           </Link>
           <nav className="nav" aria-label="Main">
             {nav.map(({ to, label }) => (
