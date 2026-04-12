@@ -6,22 +6,16 @@ const steps = [
     title: 'Welcome',
     body: 'This tool helps you document symptoms. It does not diagnose or treat any condition.',
   },
-  {
-    title: 'Your data',
-    body: 'Answers are sent to your own backend when you submit. Use HTTPS and a privacy policy in production.',
-  },
+  
   {
     title: 'Cycles',
     body: 'Rough cycle regularity and period pain context help clinicians understand your timeline.',
   },
   {
-    title: 'Pain patterns',
-    body: 'Pain outside of bleeding days and with intercourse can matter — answer only what you are comfortable sharing.',
+    title: 'Chronic pain level',
+    body: 'Rate your overall chronic pain from 0 to 10, with 0 as no pain and 10 as severe pain.',
   },
-  {
-    title: 'Whole-body symptoms',
-    body: 'GI changes, fatigue, and free-text notes can be part of the picture for some people.',
-  },
+  
   {
     title: 'Next steps',
     body: 'You will get a written summary and optional similarity insight, plus ideas for finding a gynaecologist.',

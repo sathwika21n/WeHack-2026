@@ -3,10 +3,7 @@ export function AboutPage() {
     <div className="page narrow card stack">
       <h1>About</h1>
       <p>
-        Endometriosis Analyser is a hackathon-style web client for a FastAPI backend. It helps
-        users document symptoms and optionally view a similarity band against anonymised reference
-        patterns — always framed as a reason you might want to speak to a specialist, not as a
-        diagnosis.
+        This app helps users turn their survey responses into a structured summary for a clinician visit. It also uses the entered health details to generate a screening-style ML prediction and guide next-step care conversations.
       </p>
       <h2>Medical disclaimer</h2>
       <p>
