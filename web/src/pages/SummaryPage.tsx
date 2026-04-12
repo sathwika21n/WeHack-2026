@@ -41,7 +41,7 @@ export function SummaryPage() {
       const url = URL.createObjectURL(blob)
       const link = document.createElement('a')
       link.href = url
-      link.download = `visit-summary-${surveySummary.response_id}.pdf`
+      link.download = 'patient_report.pdf'
       document.body.appendChild(link)
       link.click()
       link.remove()

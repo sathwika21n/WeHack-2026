@@ -34,5 +34,5 @@ def visit_summary_pdf(
     return Response(
         content=pdf_bytes,
         media_type="application/pdf",
-        headers={"Content-Disposition": 'attachment; filename="visit-summary.pdf"'},
+        headers={"Content-Disposition": 'attachment; filename="patient_report.pdf"'},
     )

@@ -1,4 +1,4 @@
-"""Styled PDF visit brief for patient and clinician use."""
+"""Styled PDF patient report for patient and clinician review."""
 
 from __future__ import annotations
 
@@ -15,6 +15,10 @@ LEFT = 54
 RIGHT = PAGE_WIDTH - 54
 TOP = PAGE_HEIGHT - 48
 BOTTOM = 52
+SECTION_GAP = 12
+BLOCK_GAP = 8
+ITEM_GAP = 6
+LINE_GAP = 14
 
 INK = colors.HexColor("#1f2937")
 MUTED = colors.HexColor("#5b6472")
@@ -42,7 +46,7 @@ def build_symptom_report_pdf(
     c = canvas.Canvas(buf, pagesize=letter)
     y = TOP
 
-    reported_items, visit_notes = _extract_summary_bits(summary_markdown)
+    summary_sections = _extract_summary_sections(summary_markdown)
     key_factors = top_contributing_features or matched_symptoms
 
     def new_page() -> None:
@@ -77,30 +81,44 @@ def build_symptom_report_pdf(
 
     def section(title: str, subtitle: str | None = None) -> None:
         nonlocal y
-        ensure_space(42)
+        ensure_space(54)
         c.setFillColor(ROSE_DARK)
         c.setFont("Helvetica-Bold", 12)
         c.drawString(LEFT, y, title)
         y -= 16
         if subtitle:
-            draw_wrapped(subtitle, x=LEFT, width=RIGHT - LEFT, font="Helvetica", size=9, color=MUTED, leading=12)
-        y -= 6
+            draw_wrapped(
+                subtitle,
+                x=LEFT,
+                width=RIGHT - LEFT,
+                font="Helvetica",
+                size=9,
+                color=MUTED,
+                leading=12,
+            )
+        y -= BLOCK_GAP
 
     def bullet_block(items: list[str], *, width: float, bullet_color=ROSE_DARK) -> None:
         nonlocal y
         for item in items:
             wrapped = simpleSplit(item, "Helvetica", 10, width - 18)
-            ensure_space(max(18, 14 * len(wrapped)))
+            ensure_space(max(20, LINE_GAP * len(wrapped)))
             c.setFillColor(bullet_color)
             c.circle(LEFT + 4, y - 3, 2.3, fill=1, stroke=0)
             c.setFillColor(INK)
             c.setFont("Helvetica", 10)
             c.drawString(LEFT + 14, y - 6, wrapped[0])
-            y -= 14
+            y -= LINE_GAP
             for line in wrapped[1:]:
                 c.drawString(LEFT + 14, y - 6, line)
-                y -= 14
-            y -= 2
+                y -= LINE_GAP
+            y -= ITEM_GAP
+
+    def paragraph_block(items: list[str], *, width: float, font: str = "Helvetica", size: int = 10) -> None:
+        nonlocal y
+        for item in items:
+            draw_wrapped(item, x=LEFT, width=width, font=font, size=size, color=INK, leading=LINE_GAP)
+            y -= ITEM_GAP
 
     def metric_chip(x: float, title: str, value: str, width: float = 156) -> None:
         nonlocal y
@@ -119,56 +137,74 @@ def build_symptom_report_pdf(
         c.roundRect(LEFT, y - 64, RIGHT - LEFT, 64, 18, fill=1, stroke=0)
         c.setFillColor(ROSE_DARK)
         c.setFont("Helvetica-Bold", 18)
-        c.drawString(LEFT + 18, y - 24, "Endometriosis Visit Brief")
+        c.drawString(LEFT + 18, y - 24, "Patient Report")
         c.setFillColor(MUTED)
         c.setFont("Helvetica", 9)
-        c.drawString(LEFT + 18, y - 40, "Concise summary for the patient and clinician. Non-diagnostic.")
+        c.drawString(LEFT + 18, y - 40, "A patient-friendly summary to support a clinician conversation.")
         y -= 84
 
     def meta_row() -> None:
         nonlocal y
         ensure_space(58)
-        label = user_sub if len(user_sub) <= 34 else user_sub[:31] + "..."
-        metric_chip(LEFT, "Risk band", risk_band.capitalize(), 146)
-        metric_chip(LEFT + 158, "Probability", f"{round((probability or 0) * 100)}%" if probability is not None else "N/A", 116)
-        metric_chip(LEFT + 286, "Response ID", response_id[:8], 96)
-        metric_chip(LEFT + 394, "Patient ref", label, RIGHT - (LEFT + 394))
-        y -= 56
+        metric_chip(LEFT, "Result level", risk_band.capitalize(), 170)
+        metric_chip(
+            LEFT + 184,
+            "Estimated probability",
+            f"{round((probability or 0) * 100)}%" if probability is not None else "N/A",
+            170,
+        )
+        y -= 64
 
     banner()
     meta_row()
 
     section(
-        "Why this report exists",
-        "Use this page to help structure a specialist or primary-care conversation. It is intended "
-        "to highlight symptoms, care guidance, and model context without replacing clinical judgment.",
+        "How to use this report",
+        "This report brings together the patient's check-in answers, model result, and care guidance "
+        "in one place. It is meant to support discussion, not replace medical evaluation.",
     )
 
-    section("Reported symptoms", "Most relevant answers from the check-in.")
-    bullet_block(reported_items or ["No reported symptom items were available in the submitted summary."], width=RIGHT - LEFT)
-
-    section("Care guidance", "Short note the patient can act on before or after the visit.")
+    section("Care guidance", "A brief next-step note for the patient.")
     draw_wrapped(provider_note, x=LEFT, width=RIGHT - LEFT, font="Helvetica", size=10, color=INK)
-    y -= 4
+    y -= SECTION_GAP
 
-    section("Model context", "A screening-style output derived from the structured symptom model.")
+    for title, items in summary_sections:
+        section(title, "Information carried over from the summary page.")
+        if items:
+            bullet_items = [item for item in items if item.startswith("- ")]
+            text_items = [item for item in items if not item.startswith("- ")]
+            if bullet_items:
+                bullet_block(
+                    [_strip_markdown(item[2:]) for item in bullet_items],
+                    width=RIGHT - LEFT,
+                )
+            if text_items:
+                paragraph_block([_strip_markdown(item) for item in text_items], width=RIGHT - LEFT)
+        else:
+            paragraph_block(["No details were available for this section."], width=RIGHT - LEFT)
+        y -= SECTION_GAP - ITEM_GAP
+
+    section("Model result", "A screening-style estimate based on the entered health details.")
     model_lines = [
-        f"Risk band: {risk_band.capitalize()}",
+        f"Result level: {risk_band.capitalize()}",
     ]
     if probability is not None:
         model_lines.append(f"Estimated probability: {round(probability * 100, 1)}%")
     if key_factors:
-        model_lines.append(f"Top contributing factors: {', '.join(key_factors)}")
+        model_lines.append(f"Main factors considered important by the model: {', '.join(key_factors)}")
     bullet_block(model_lines, width=RIGHT - LEFT, bullet_color=ROSE)
-    draw_wrapped(explanation_plain, x=LEFT, width=RIGHT - LEFT, font="Helvetica", size=10, color=INK)
-    y -= 4
+    draw_wrapped(
+        explanation_plain,
+        x=LEFT,
+        width=RIGHT - LEFT,
+        font="Helvetica",
+        size=10,
+        color=INK,
+        leading=LINE_GAP,
+    )
+    y -= SECTION_GAP
 
-    if visit_notes:
-        section("Patient notes", "Free-text detail entered during check-in.")
-        draw_wrapped(visit_notes, x=LEFT, width=RIGHT - LEFT, font="Helvetica", size=10, color=INK)
-        y -= 4
-
-    section("Discussion prompts", "Questions or topics a patient may want to cover during the visit.")
+    section("Questions to discuss", "Topics the patient and clinician may want to talk through together.")
     bullet_block(
         [
             "Could these symptoms fit endometriosis or another overlapping condition?",
@@ -193,30 +229,30 @@ def build_symptom_report_pdf(
     return buf.getvalue()
 
 
-def _extract_summary_bits(summary_markdown: str) -> tuple[list[str], str | None]:
-    reported: list[str] = []
-    visit_notes: list[str] = []
-    section = ""
+def _extract_summary_sections(summary_markdown: str) -> list[tuple[str, list[str]]]:
+    sections: list[tuple[str, list[str]]] = []
+    current_title: str | None = None
+    current_items: list[str] = []
 
     for raw_line in summary_markdown.splitlines():
         line = raw_line.strip()
-        if not line:
+        if not line or line.startswith("# "):
+            continue
+        if line.startswith("_") and line.endswith("_"):
             continue
         if line.startswith("## "):
-            heading = line[3:].strip().lower()
-            if heading == "what you reported":
-                section = "reported"
-            elif heading == "notes for your visit":
-                section = "notes"
-            else:
-                section = ""
+            if current_title is not None:
+                sections.append((current_title, current_items))
+            current_title = _strip_markdown(line[3:].strip())
+            current_items = []
             continue
-        if section == "reported" and line.startswith("- "):
-            reported.append(_strip_markdown(line[2:]))
-        elif section == "notes":
-            visit_notes.append(_strip_markdown(line))
+        if current_title is not None:
+            current_items.append(line)
 
-    return reported, " ".join(visit_notes) if visit_notes else None
+    if current_title is not None:
+        sections.append((current_title, current_items))
+
+    return sections
 
 
 def _strip_markdown(text: str) -> str:
