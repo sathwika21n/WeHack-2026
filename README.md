@@ -1,72 +1,123 @@
-# Endometriosis Analyser
+# EndoTrack
 
-A **web application** (React + Vite) that helps users document symptoms and see whether their experiences **may be consistent** with patterns from an **anonymised** reference dataset — always framed as *you may want to speak to a specialist*, not a clinical diagnosis.
+A private symptom check-in tool that helps people with potential endometriosis organize their health history into a structured summary for a specialist visit. Users complete a guided check-in, receive a clinician-ready summary, get an optional ML-based pattern-match score, and can find nearby gynecologic care providers.
 
-A **FastAPI** backend (suitable for **Railway** / **Fly.io**) powers structured check-ins, optional **JWT**-protected similarity insight, PDF reports, and **Google Places** (or mock) care suggestions.
+> **Not a diagnostic tool.** EndoTrack documents symptoms and supports awareness — it does not diagnose or treat any medical condition.
 
-## Quick start
+---
 
-### 1. Backend
+## Features
 
-```bash
-cd backend
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env   # set JWT_SECRET_KEY; optional GOOGLE_PLACES_API_KEY
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+- **Structured check-in** — guided questions covering cycle patterns, pain levels, symptoms, and relevant history
+- **Clinician summary** — PDF-ready structured output users can bring to an appointment
+- **Similarity insight (optional)** — scikit-learn model estimates low / moderate / high pattern similarity based on entered health details (age, BMI, pain level, symptom history)
+- **Find care** — Google Places integration surfaces nearby gynecologic and reproductive care providers with direct Google Maps links
+- **Welcome tour** — 5-step onboarding that sets expectations before any data is entered
+
+---
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React, TypeScript, Vite|
+| Backend | Python, FastAPI|
+| ML | scikit-learn, NumPy, pandas|
+
+---
+
+## Project structure
+
+```
+endotrack/
+├── web/                    # React frontend
+│   ├── src/
+│   │   ├── pages/          # Home, Check-in, Summary, Insights, Find care, About
+│   │   └── components/
+│   ├── package.json
+│   └── vite.config.ts
+├── backend/
+│   ├── app/
+│   │   ├── main.py         # FastAPI entry point
+│   │   ├── core/
+│   │   │   └── config.py   # Pydantic settings (JWT secret, database URL, etc.)
+│   │   └── routers/        # API route handlers
+│   ├── models/             # Trained .pkl model artifacts
+│   ├── requirements.txt    # Core backend dependencies
+│   └── requirements-ml.txt # ML dependencies
+└── ios/                    # Xcode project (in progress)
 ```
 
-API docs: http://127.0.0.1:8000/docs
+---
 
-### 2. Web app
+## Getting started
+
+### Prerequisites
+- pip
+
+### Frontend
 
 ```bash
 cd web
-cp .env.example .env   # VITE_API_URL=http://127.0.0.1:8000
 npm install
 npm run dev
 ```
 
-Open the URL Vite prints (usually http://127.0.0.1:5173). For production:
+The dev server starts at `http://localhost:5173`.
+
+### Backend
 
 ```bash
-cd web && npm run build
+cd backend
+python -m venv venv
+source venv/bin/activate      # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+pip install -r requirements-ml.txt
+uvicorn app.main:app --reload
 ```
 
-Serve `web/dist/` behind HTTPS (e.g. Netlify, Vercel, Cloudflare Pages, or nginx).
+The API starts at `http://localhost:8000`. Interactive docs at `http://localhost:8000/docs`.
 
-## Web features
+### Environment variables
 
-| Route | Purpose |
-|-------|---------|
-| `/` | Landing + entry points |
-| `/welcome` | Short informational tour (7 steps) |
-| `/check-in` | Dynamic questionnaire from `GET /api/v1/survey/schema` |
-| `/summary` | Markdown visit notes from `POST /api/v1/survey/responses` |
-| `/insights` | Demo similarity band via `POST /api/v1/analyzer/analyze` (JWT stub) |
-| `/care` | Nearby or general provider list (Places + fallbacks) |
-| `/about` | Disclaimer and privacy notes |
+Create a `.env` file in `backend/` with the following:
 
-Configure the API base with **`VITE_API_URL`** (see `web/.env.example`).
+```env
+SECRET_KEY=your_jwt_secret_here
+DATABASE_URL=                   # optional — not required to run core features
+GOOGLE_PLACES_API_KEY=          # required for live Find care results
+```
 
-## Backend API (summary)
+---
 
-- **Survey:** `GET /api/v1/survey/schema`, `POST /api/v1/survey/responses`
-- **Auth (dev stub):** `POST /api/v1/auth/apple` → JWT
-- **Analyzer:** `POST /api/v1/analyzer/analyze` (Bearer + 5-D vector)
-- **PDF:** `POST /api/v1/reports/visit-summary.pdf`
-- **Places:** `GET /api/v1/places/gynecologists?lat=&lng=` (optional key); **`GET /api/v1/providers/suggestions`** as a simpler fallback
+## ML model
 
-Optional ML/Postgres stack: `backend/requirements-ml.txt`.
+The similarity insight feature uses a pre-trained scikit-learn classifier stored in `backend/models/`. The model was trained on survey-style features:
 
-## Repository layout
+- Age
+- BMI
+- Self-reported pain level (0–10)
+- Symptom checklist responses
+- Relevant medical history flags
 
-| Path | What |
-|------|------|
-| **`web/`** | **Product UI** — React + TypeScript + Vite SPA |
-| `backend/` | FastAPI service |
+Output is a three-class estimate: **low**, **moderate**, or **high** pattern similarity. This is intended to support a conversation with a clinician — it is not a diagnostic prediction.
 
-## Disclaimer
+To retrain the model, see `backend/train_model.py` (if present) or replace the `.pkl` files in `backend/models/`.
 
-This codebase does **not** provide medical diagnosis or treatment. It is a technical foundation only; you are responsible for regulatory, clinical, and privacy review before shipping to users.
+---
+
+
+## Limitations and disclaimers
+
+- EndoTrack is a symptom documentation tool, not a medical device or diagnostic system.
+- The ML model produces a screening-style pattern match based on self-reported survey data — it has not been clinically validated.
+- If you have severe pain or heavy bleeding, seek urgent care immediately.
+- The Find care feature relies on Google Places availability. If an API key is not configured, a general suggestions fallback is shown.
+
+---
+
+## Contributing
+
+This project was built during WeHack 2026.
+
+
