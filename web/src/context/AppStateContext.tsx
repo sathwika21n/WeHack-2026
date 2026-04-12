@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import type { AnalyzeResponse, SurveySubmitResponse } from '../types'
+import type { AnalyzeResponse, StructuredSymptoms, SurveySubmitResponse } from '../types'
 
 type SurveySummaryState = Pick<
   SurveySubmitResponse,
@@ -18,6 +18,8 @@ type AppState = {
   setSurveySummary: (s: SurveySummaryState) => void
   analyzerResult: AnalyzeResponse | null
   setAnalyzerResult: (r: AnalyzeResponse | null) => void
+  structuredSymptoms: StructuredSymptoms | null
+  setStructuredSymptoms: (s: StructuredSymptoms | null) => void
   webUserId: string
 }
 
@@ -30,6 +32,7 @@ function randomId() {
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const [surveySummary, setSurveySummary] = useState<SurveySummaryState>(null)
   const [analyzerResult, setAnalyzerResult] = useState<AnalyzeResponse | null>(null)
+  const [structuredSymptoms, setStructuredSymptoms] = useState<StructuredSymptoms | null>(null)
   const [webUserId] = useState(randomId)
 
   const value = useMemo(
@@ -38,9 +41,11 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       setSurveySummary,
       analyzerResult,
       setAnalyzerResult,
+      structuredSymptoms,
+      setStructuredSymptoms,
       webUserId,
     }),
-    [surveySummary, analyzerResult, webUserId]
+    [surveySummary, analyzerResult, structuredSymptoms, webUserId]
   )
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>
@@ -53,9 +58,10 @@ export function useAppState() {
 }
 
 export function useResetFlow() {
-  const { setSurveySummary, setAnalyzerResult } = useAppState()
+  const { setSurveySummary, setAnalyzerResult, setStructuredSymptoms } = useAppState()
   return useCallback(() => {
     setSurveySummary(null)
     setAnalyzerResult(null)
-  }, [setSurveySummary, setAnalyzerResult])
+    setStructuredSymptoms(null)
+  }, [setSurveySummary, setAnalyzerResult, setStructuredSymptoms])
 }
