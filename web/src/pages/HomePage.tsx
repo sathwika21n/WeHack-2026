@@ -5,7 +5,7 @@ export function HomePage() {
     <div className="page stack">
       <section className="hero card">
         <p className="eyebrow">Private symptom check-in</p>
-        <h1>Organise your story for a specialist visit</h1>
+        <h1>Organize your story for a specialist visit</h1>
         <p className="lede">
           Compare your experiences to anonymised patterns from people with confirmed
           endometriosis — framed as whether you may want to speak to a clinician, not as a

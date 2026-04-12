@@ -15,6 +15,11 @@ export function Layout() {
 
   return (
     <div className="layout">
+      <div className="layout__backdrop" aria-hidden="true">
+        <span className="layout__orb layout__orb--one" />
+        <span className="layout__orb layout__orb--two" />
+        <span className="layout__orb layout__orb--three" />
+      </div>
       <header className="site-header">
         <div className="site-header__inner">
           <Link to="/" className="logo">
