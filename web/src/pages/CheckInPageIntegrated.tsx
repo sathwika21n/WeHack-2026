@@ -1,26 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { analyzeSymptoms, authAppleStub, fetchSurveySchema, submitSurveyResponses } from '../api/client'
-import {
-  deriveStructuredSymptomsFromAnswers,
-  MODEL_INSIGHTS_DEFAULTS,
-  ModelInsightsForm,
-  type StructuredSymptomsField,
-} from '../components/ModelInsightsForm'
+import { deriveStructuredSymptomsFromAnswers } from '../components/ModelInsightsForm'
 import { useAppState } from '../context/AppStateContext'
-import type { StructuredSymptoms, SurveyQuestion, SurveySchema } from '../types'
+import type { SurveyQuestion, SurveySchema } from '../types'
 
 export function CheckInPageIntegrated() {
   const navigate = useNavigate()
-  const { setSurveySummary, setAnalyzerResult, structuredSymptoms, setStructuredSymptoms, webUserId } =
-    useAppState()
+  const { setSurveySummary, setAnalyzerResult, setStructuredSymptoms, webUserId } = useAppState()
   const [schema, setSchema] = useState<SurveySchema | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [answers, setAnswers] = useState<Record<string, unknown>>({})
-  const [insightInputs, setInsightInputs] = useState<StructuredSymptoms>(
-    structuredSymptoms ?? MODEL_INSIGHTS_DEFAULTS
-  )
-  const [insightOverrides, setInsightOverrides] = useState<Set<StructuredSymptomsField>>(new Set())
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
 
@@ -43,36 +33,6 @@ export function CheckInPageIntegrated() {
     setAnswers((prev) => ({ ...prev, [id]: value }))
   }, [])
 
-  useEffect(() => {
-    const derived = deriveStructuredSymptomsFromAnswers(answers)
-    setInsightInputs((current) => {
-      return {
-        Age: insightOverrides.has('Age') ? current.Age : derived.Age,
-        Menstrual_Irregularity: insightOverrides.has('Menstrual_Irregularity')
-          ? current.Menstrual_Irregularity
-          : derived.Menstrual_Irregularity,
-        Chronic_Pain_Level: insightOverrides.has('Chronic_Pain_Level')
-          ? current.Chronic_Pain_Level
-          : derived.Chronic_Pain_Level,
-        Hormone_Level_Abnormality: insightOverrides.has('Hormone_Level_Abnormality')
-          ? current.Hormone_Level_Abnormality
-          : derived.Hormone_Level_Abnormality,
-        Infertility: insightOverrides.has('Infertility') ? current.Infertility : derived.Infertility,
-        BMI: insightOverrides.has('BMI') ? current.BMI : derived.BMI,
-      }
-    })
-  }, [answers, insightOverrides])
-
-  const onInsightChange = useCallback(
-    (next: StructuredSymptoms, changedField?: StructuredSymptomsField) => {
-      setInsightInputs(next)
-      if (changedField) {
-        setInsightOverrides((current) => new Set(current).add(changedField))
-      }
-    },
-    []
-  )
-
   const validationMessage = useMemo(() => {
     if (!schema) return null
     for (const section of schema.sections) {
@@ -94,6 +54,7 @@ export function CheckInPageIntegrated() {
     }
     setSubmitError(null)
     setSubmitting(true)
+    const structuredSymptoms = deriveStructuredSymptomsFromAnswers(answers)
     try {
       const [res, token] = await Promise.all([
         submitSurveyResponses(answers),
@@ -105,10 +66,10 @@ export function CheckInPageIntegrated() {
         suggest_providers: res.suggest_providers,
         provider_note: res.provider_note,
       })
-      setStructuredSymptoms(insightInputs)
+      setStructuredSymptoms(structuredSymptoms)
       try {
         const analyzer = await analyzeSymptoms(token, {
-          structured_symptoms: insightInputs,
+          structured_symptoms: structuredSymptoms,
         })
         setAnalyzerResult(analyzer)
       } catch {
@@ -138,7 +99,7 @@ export function CheckInPageIntegrated() {
   if (!schema) {
     return (
       <div className="page narrow">
-        <p className="muted">Loading questionnaireâ€¦</p>
+        <p className="muted">Loading questionnaire...</p>
       </div>
     )
   }
@@ -161,18 +122,6 @@ export function CheckInPageIntegrated() {
           </div>
         </section>
       ))}
-
-      <section className="card stack">
-        <div className="stack tight">
-          <p className="eyebrow">Model insights</p>
-          <h2 className="section-title">Run the screening model with your summary</h2>
-          <p className="muted">
-            These inputs are prefilled from your questionnaire where possible, and you can adjust
-            them before submitting to generate the written summary and model analysis together.
-          </p>
-        </div>
-        <ModelInsightsForm value={insightInputs} onChange={onInsightChange} />
-      </section>
 
       {submitError ? <p className="error">{submitError}</p> : null}
 
@@ -241,6 +190,22 @@ function QuestionField({
           value={typeof value === 'string' ? value : ''}
           onChange={(e) => onChange(q.id, e.target.value)}
           placeholder="Optional notes…"
+        />
+      ) : null}
+
+      {q.type === 'number' ? (
+        <input
+          className="input"
+          type="number"
+          inputMode="decimal"
+          min={q.id === 'patient_age' ? 18 : 15}
+          max={q.id === 'patient_age' ? 50 : 40}
+          step={q.id === 'patient_age' ? 1 : 0.1}
+          value={typeof value === 'number' || typeof value === 'string' ? value : ''}
+          onChange={(e) =>
+            onChange(q.id, e.target.value === '' ? '' : Number(e.target.value))
+          }
+          placeholder={q.id === 'patient_age' ? '30' : '24.0'}
         />
       ) : null}
     </fieldset>

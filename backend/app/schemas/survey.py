@@ -11,7 +11,7 @@ class SurveyOption(BaseModel):
 class SurveyQuestion(BaseModel):
     id: str
     prompt: str
-    type: Literal["single_select", "multi_select", "scale_1_10", "text_short"]
+    type: Literal["single_select", "multi_select", "scale_1_10", "text_short", "number"]
     required: bool = False
     options: list[SurveyOption] | None = None
     help_text: str | None = None

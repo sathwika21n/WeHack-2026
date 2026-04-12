@@ -39,9 +39,9 @@ export function WelcomePage() {
 
   return (
     <div className="page narrow stack">
-      <div className="progress" aria-hidden>
-        <div className="progress__bar" style={{ width: `${((i + 1) / steps.length) * 100}%` }} />
-      </div>
+        <div className="progress" aria-hidden>
+          <div className="progress__bar" style={{ width: `${((i + 1) / steps.length) * 100}%` }} />
+        </div>
       <article className="card stack">
         <p className="eyebrow">
           Step {i + 1} of {steps.length}

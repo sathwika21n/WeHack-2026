@@ -3,7 +3,7 @@ export type SurveyOption = { id: string; label: string }
 export type SurveyQuestion = {
   id: string
   prompt: string
-  type: 'single_select' | 'multi_select' | 'scale_1_10' | 'text_short'
+  type: 'single_select' | 'multi_select' | 'scale_1_10' | 'text_short' | 'number'
   required?: boolean
   options?: SurveyOption[] | null
   help_text?: string | null

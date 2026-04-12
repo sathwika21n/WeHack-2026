@@ -1,55 +1,57 @@
 from app.schemas.survey import SurveyOption, SurveyQuestion, SurveySchemaOut, SurveySection
 
-SURVEY_VERSION = "2026.04.1"
+SURVEY_VERSION = "2026.04.3"
 
 
 def get_survey_schema() -> SurveySchemaOut:
     return SurveySchemaOut(
         version=SURVEY_VERSION,
-        title="Endometriosis model check-in",
+        title="Endometriosis check-in",
         description=(
-            "This check-in collects the same structured features used by the model dataset. "
-            "It is not a diagnosis. Share the summary with a qualified clinician if you choose."
+            "This check-in collects the structured inputs used by the screening model: Age, "
+            "Menstrual Irregularity, Chronic Pain Level, Hormone Level Abnormality, "
+            "Infertility, and BMI. It is not a diagnosis."
         ),
         sections=[
             SurveySection(
                 id="patient_details",
-                title="Patient details",
-                description="Basic details to personalize the visit summary.",
+                title="Visit details",
+                description="A name helps personalize the summary. The numeric fields below are used in the screening flow.",
                 questions=[
                     SurveyQuestion(
                         id="patient_name",
                         prompt="Patient name",
                         type="text_short",
-                        required=True,
+                        required=False,
                         help_text="This appears on the summary for the visit.",
                     ),
                     SurveyQuestion(
                         id="patient_age",
-                        prompt="Patient age",
-                        type="text_short",
+                        prompt="Age",
+                        type="number",
                         required=True,
-                        help_text="Enter age in years. Model range: 18 to 50.",
+                        help_text="Enter a whole number between 18 and 50.",
                     ),
                     SurveyQuestion(
                         id="bmi",
                         prompt="Body mass index (BMI)",
-                        type="text_short",
+                        type="number",
                         required=True,
-                        help_text="Enter BMI between 15 and 40 if known.",
+                        help_text="Enter a value between 15 and 40 if known.",
                     ),
                 ],
             ),
             SurveySection(
                 id="model_features",
                 title="Model features",
-                description="These questions match the structured CSV columns used to train the model.",
+                description="These questions are used to generate the screening-style model inputs.",
                 questions=[
                     SurveyQuestion(
                         id="menstrual_irregularity",
-                        prompt="Have you experienced menstrual irregularity?",
+                        prompt="Menstrual irregularity",
                         type="single_select",
                         required=True,
+                        help_text="Select whether menstrual irregularity applies to you.",
                         options=[
                             SurveyOption(id="0", label="No"),
                             SurveyOption(id="1", label="Yes"),
@@ -57,15 +59,17 @@ def get_survey_schema() -> SurveySchemaOut:
                     ),
                     SurveyQuestion(
                         id="chronic_pain_level",
-                        prompt="What is the chronic pain level? (0 = none, 10 = severe)",
+                        prompt="Chronic pain level",
                         type="scale_1_10",
                         required=True,
+                        help_text="Use 0 for none and 10 for severe.",
                     ),
                     SurveyQuestion(
                         id="hormone_level_abnormality",
-                        prompt="Has a clinician ever told you that you have a hormone level abnormality?",
+                        prompt="Hormone level abnormality",
                         type="single_select",
                         required=True,
+                        help_text="Choose the option that best reflects your history.",
                         options=[
                             SurveyOption(id="0", label="No / not known"),
                             SurveyOption(id="1", label="Yes"),
@@ -73,9 +77,10 @@ def get_survey_schema() -> SurveySchemaOut:
                     ),
                     SurveyQuestion(
                         id="infertility",
-                        prompt="Have you experienced infertility?",
+                        prompt="Infertility history",
                         type="single_select",
                         required=True,
+                        help_text="Choose the option that best reflects your history.",
                         options=[
                             SurveyOption(id="0", label="No"),
                             SurveyOption(id="1", label="Yes"),
@@ -86,6 +91,7 @@ def get_survey_schema() -> SurveySchemaOut:
             SurveySection(
                 id="visit_notes",
                 title="Notes for the visit",
+                description="Optional context for the visit summary that is not part of the model inputs.",
                 questions=[
                     SurveyQuestion(
                         id="notes",

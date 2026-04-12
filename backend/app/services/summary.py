@@ -45,7 +45,7 @@ def build_summary_markdown(answers: dict[str, Any]) -> tuple[str, bool, str]:
         "",
         f"_Generated from app survey v{SURVEY_VERSION}. Not medical advice._",
         "",
-        "## Patient details",
+        "## Visit details",
         "",
     ]
 
@@ -53,13 +53,13 @@ def build_summary_markdown(answers: dict[str, Any]) -> tuple[str, bool, str]:
         lines.append(f"- **{title}:** {_format_answer(qid, answers.get(qid))}")
 
     line("Patient name", "patient_name")
-    line("Patient age", "patient_age")
+    line("Age", "patient_age")
     line("BMI", "bmi")
 
     lines.extend(
         [
             "",
-            "## Structured model inputs",
+            "## Dataset-aligned model inputs",
             "",
         ]
     )

@@ -207,6 +207,22 @@ function QuestionField({
           placeholder="Optional notes…"
         />
       ) : null}
+
+      {q.type === 'number' ? (
+        <input
+          className="input"
+          type="number"
+          inputMode="decimal"
+          min={q.id === 'patient_age' ? 18 : 15}
+          max={q.id === 'patient_age' ? 50 : 40}
+          step={q.id === 'patient_age' ? 1 : 0.1}
+          value={typeof value === 'number' || typeof value === 'string' ? value : ''}
+          onChange={(e) =>
+            onChange(q.id, e.target.value === '' ? '' : Number(e.target.value))
+          }
+          placeholder={q.id === 'patient_age' ? '30' : '24.0'}
+        />
+      ) : null}
     </fieldset>
   )
 }
